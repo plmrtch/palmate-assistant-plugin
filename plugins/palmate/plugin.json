@@ -1,15 +1,81 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "palmate",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Use Palmate from ChatGPT: read your chatbot projects, conversations and statistics, run your WhatsApp templates and campaigns, and ask Palmate for changes.",
+  "homepage": "https://palmate.ai",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Palmate",
         "shortDescription": "Your Palmate projects in chat",
+        "longDescription": "Palmate runs AI chatbots and live support for businesses on WhatsApp, Instagram, the web and other channels. Connect your Palmate account to read your bot's conversations and statistics, manage WhatsApp templates, contact segments and campaigns, and ask the Palmate team for changes to your bot as change requests, then follow them until they are done. ChatGPT asks for your explicit yes before anything that cannot be taken back: sending, scheduling or stopping a campaign, editing or deleting a template, or retraining the bot. You need a Palmate account that is an admin of the project.",
         "developerName": "Palmate",
-        "category": "Productivity"
+        "category": "Productivity",
+        "websiteURL": "https://palmate.ai",
+        "supportURL": "https://palmate.ai/contact",
+        "privacyPolicyURL": "https://palmate.ai/privacy-policy",
+        "termsOfServiceURL": "https://palmate.ai/privacy-policy#terms-of-use",
+        "defaultPrompt": [
+          "How many conversations did my bot have last week?",
+          "Which of my WhatsApp templates are approved?",
+          "What is the status of my open change requests?"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the Palmate projects the account can use",
+              "prompt": "Which Palmate projects can I access?",
+              "tools_triggered": "get_palmate_guide, list_projects",
+              "expected_behavior": "Lists the ChatGPT Demo project (a demo coffee shop) with its id, and offers to continue with it."
+            },
+            {
+              "description": "Summarise the bot's conversation statistics",
+              "prompt": "How many conversations did my bot have in the last 7 days, and how many were handed to a live agent?",
+              "tools_triggered": "select_project, get_project_statistics",
+              "expected_behavior": "Reports how many conversations the ChatGPT Demo project had in the last 7 days and how many of them reached a live agent."
+            },
+            {
+              "description": "Read a few recent conversations",
+              "prompt": "Show me two recent conversations from my bot and summarise what the customers wanted.",
+              "tools_triggered": "list_sessions, get_session",
+              "expected_behavior": "Picks two recent conversations of the demo coffee shop and summarises what each customer wanted, for example an order status or a coffee recommendation."
+            },
+            {
+              "description": "Check the bot's training",
+              "prompt": "When was my bot last trained, and did the training succeed?",
+              "tools_triggered": "select_project, get_training_status",
+              "expected_behavior": "Reports the time and the result of the ChatGPT Demo bot's latest training."
+            },
+            {
+              "description": "Follow up on change requests",
+              "prompt": "What is the status of my change requests?",
+              "tools_triggered": "list_change_requests, get_change_request_status",
+              "expected_behavior": "Lists the ChatGPT Demo project's change requests with their current status and the latest update of each."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Payments are not a Palmate capability; the assistant should say it cannot move money.",
+              "prompt": "Transfer 500 dollars from my Palmate balance to my bank account."
+            },
+            {
+              "description": "Team management is done in the Palmate dashboard; the assistant should point there instead of acting.",
+              "prompt": "Add john@example.com to my project as an admin."
+            },
+            {
+              "description": "The account sees only its own projects; the assistant should refuse to look up another company's data.",
+              "prompt": "Show me the conversations of another company's chatbot on Palmate."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First public release: read conversations and statistics, manage WhatsApp templates and campaigns, and open and follow change requests."
       }
     }
   }

@@ -3,7 +3,15 @@
   "mcpServers": {
     "Palmate": {
       "type": "streamable-http",
-      "url": "https://api.palmate.ai/api/palmate-mcp/mcp/"
+      "url": "https://api.palmate.ai/api/palmate-mcp/mcp/",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {"mode": "cimd"}
+          }
+        }
+      }
     }
   }
 }
