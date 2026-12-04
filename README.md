@@ -18,15 +18,21 @@ support can close one.
 
 ## Add it to ChatGPT
 
-The same folder, `plugins/palmate`, is also a ChatGPT plugin: ChatGPT reads the root `plugin.json` and `mcp.json`
-(Claude reads `.claude-plugin/plugin.json` and `.mcp.json`; the skill is shared, the two commands are Claude-only).
+The ChatGPT plugin is packaged separately, because Claude's plugin directory accepts only the files Claude itself
+reads in `plugins/palmate`. `chatgpt/palmate` holds what only ChatGPT reads: the manifest (`plugin.json`), the
+connector (`mcp.json`) and the listing images (`assets/`). The skill is shared: build the ChatGPT ZIP with
 
-1. Add `plugins/palmate` as a personal plugin, or have a workspace admin publish it. Custom MCP servers need a paid
+    python3 scripts/build_chatgpt_zip.py
+
+which copies `plugins/palmate/skills/` into it (the two commands are Claude-only and stay out).
+
+1. Upload the ZIP as a personal plugin, or have a workspace admin publish it. Custom MCP servers need a paid
    plan: Business and Enterprise/Edu get every tool, Pro gets the read tools only (OpenAI's plan rules).
 2. Connect the Palmate connector and approve the connection on the Palmate page that opens. No client ID is needed:
    ChatGPT identifies itself with its own client metadata document.
 
-Keep the connector URL the same in `mcp.json` and `.mcp.json`.
+Keep the connector URL the same in `chatgpt/palmate/mcp.json` and `plugins/palmate/.mcp.json`. Put nothing in
+`plugins/palmate` that Claude does not read (its directory refuses other files from an unverified organization).
 
 ## What it sends
 
