@@ -15,8 +15,8 @@ campaigns, and help you ask Palmate for changes as change requests, which Palmat
 ## What it contains
 
 - The Palmate connector (`https://api.palmate.ai/api/palmate-mcp/mcp/`).
-- One skill and two commands (`/change-request`, `/request-status`). They only point Claude at the guides the Palmate
-  connector serves, so improvements to how Claude works with Palmate reach you without updating this plugin.
+- One skill and two commands (`/change-request`, `/request-status`). The skill carries the guides Claude follows to
+  work with Palmate: the overview, opening a change request and following one up.
 
 ## What you can ask
 
