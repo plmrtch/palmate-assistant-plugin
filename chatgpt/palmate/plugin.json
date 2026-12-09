@@ -35,9 +35,9 @@
             },
             {
               "description": "Summarise the bot's conversation statistics",
-              "prompt": "How many conversations did my bot have in the last 7 days, and how many were handed to a live agent?",
+              "prompt": "How many conversations did my bot have in the last 30 days, and how many were handed to a live agent?",
               "tools_triggered": "select_project, get_project_statistics",
-              "expected_behavior": "Reports how many conversations the ChatGPT Demo project had in the last 7 days and how many of them reached a live agent."
+              "expected_behavior": "Reports how many conversations the ChatGPT Demo project had in the last 30 days and how many of them reached a live agent."
             },
             {
               "description": "Read a few recent conversations",
