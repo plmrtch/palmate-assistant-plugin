@@ -8,6 +8,8 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "authorizationUrl": "https://api.palmate.ai/api/o/authorize/",
+            "tokenUrl": "https://api.palmate.ai/api/o/token/",
             "client": {"mode": "cimd"}
           }
         }
