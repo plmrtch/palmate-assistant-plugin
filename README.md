@@ -37,8 +37,8 @@ Keep the connector URL the same in `chatgpt/palmate/mcp.json` and `plugins/palma
 ## What it sends
 
 Claude (or ChatGPT) calls the Palmate connector at `https://api.palmate.ai/api/palmate-mcp/mcp/` with your own account: it reads
-the data of the projects open to it and makes the changes you confirm (change requests, WhatsApp templates
-and campaigns). The plugin stores nothing itself. How
+the data of the projects open to it and makes the changes you confirm (change requests and WhatsApp
+templates). The plugin stores nothing itself. How
 Claude should work with Palmate is served by the connector, so improvements reach you without a plugin update.
 
 For Claude Code and direct project editing, use the Palmate CLI plugin in `plmrtch/palmate-plugins` instead.

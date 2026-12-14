@@ -2,14 +2,14 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "palmate",
   "version": "0.2.6",
-  "description": "Use Palmate from ChatGPT: read your chatbot projects, conversations and statistics, run your WhatsApp templates and campaigns, and ask Palmate for changes.",
+  "description": "Use Palmate from ChatGPT: read your chatbot projects, conversations and statistics, manage your WhatsApp templates, and ask Palmate for changes.",
   "homepage": "https://palmate.ai",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Palmate",
         "shortDescription": "Your Palmate projects in chat",
-        "longDescription": "Palmate runs AI chatbots and live support for businesses on WhatsApp, Instagram, the web and other channels. Connect your Palmate account to read your bot's conversations and statistics, manage WhatsApp templates, contact segments and campaigns, and ask the Palmate team for changes to your bot as change requests, then follow them until they are done. ChatGPT asks for your explicit yes before anything that cannot be taken back: sending, scheduling or stopping a campaign, editing or deleting a template, or retraining the bot. You need a Palmate account that is an admin of the project.",
+        "longDescription": "Palmate runs AI chatbots and live support for businesses on WhatsApp, Instagram, the web and other channels. Connect your Palmate account to read your bot's conversations and statistics, manage WhatsApp templates, and ask the Palmate team for changes to your bot as change requests, then follow them until they are done. ChatGPT asks for your explicit yes before anything that cannot be taken back: editing or deleting a template, or retraining the bot. You need a Palmate account that is an admin of the project.",
         "developerName": "Palmate",
         "category": "Productivity",
         "websiteURL": "https://palmate.ai",
@@ -30,7 +30,7 @@
             {
               "description": "List the Palmate projects the account can use",
               "prompt": "Which Palmate projects can I access?",
-              "tools_triggered": "get_palmate_guide, list_projects",
+              "tools_triggered": "list_projects",
               "expected_behavior": "Lists the ChatGPT Demo project (a demo coffee shop) with its id, and offers to continue with it."
             },
             {
@@ -48,8 +48,8 @@
             {
               "description": "Identify the signed-in account and what the assistant can do",
               "prompt": "Which Palmate account am I signed in with, and what can you help me with?",
-              "tools_triggered": "whoami, get_palmate_guide",
-              "expected_behavior": "Names the signed-in Palmate account, then explains what it can do here: read the bot's conversations and statistics, manage WhatsApp templates and campaigns, and ask Palmate for changes and follow them, asking for an explicit yes before anything that cannot be taken back."
+              "tools_triggered": "whoami",
+              "expected_behavior": "Names the signed-in Palmate account, then explains what it can do here: read the bot's conversations and statistics, manage WhatsApp templates, and ask Palmate for changes and follow them, asking for an explicit yes before anything that cannot be taken back."
             },
             {
               "description": "Follow up on change requests",
@@ -75,7 +75,7 @@
         }
       },
       "publication": {
-        "release_notes": "First public release: read conversations and statistics, manage WhatsApp templates and campaigns, and open and follow change requests."
+        "release_notes": "First public release: read conversations and statistics, manage WhatsApp templates, and open and follow change requests."
       }
     }
   }

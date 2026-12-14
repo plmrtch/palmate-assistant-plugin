@@ -1,8 +1,8 @@
 # Palmate for Claude
 
 Use Palmate from Claude on the web, desktop and mobile. The plugin connects Claude to your Palmate account so it can
-read your chatbot projects (bot conversations, statistics, change requests), run your WhatsApp templates and
-campaigns, and help you ask Palmate for changes as change requests, which Palmate's team reviews.
+read your chatbot projects (bot conversations, statistics, change requests), manage your WhatsApp templates, and
+help you ask Palmate for changes as change requests, which Palmate's team reviews.
 
 ## Install
 
@@ -23,17 +23,16 @@ campaigns, and help you ask Palmate for changes as change requests, which Palmat
 - "How many conversations did the bot have last week, and how many went to a live agent?"
 - "Show me a few conversations where customers asked about returns."
 - "Create a WhatsApp template for our winter sale and tell me when Meta approves it."
-- "Send the approved campaign to the VIP segment tomorrow at 10:00."
 - "Ask Palmate to make the bot answer shipping questions in a shorter way."
 - "What is the status of the change request I opened yesterday?"
 
-Claude asks for your explicit yes before anything that cannot be taken back: sending, scheduling or stopping a
-campaign, editing or deleting a template, or retraining the bot.
+Claude asks for your explicit yes before anything that cannot be taken back: editing or deleting a template, or
+retraining the bot.
 
 ## What it cannot do
 
-It cannot edit a project directly or cancel running work; changes go through change requests. Team management and
-reviews are done in the Palmate dashboard. Direct editing is done in Claude Code with the Palmate CLI (the separate
+It cannot edit a project directly or cancel running work; changes go through change requests. WhatsApp campaigns,
+team management and reviews are done in the Palmate dashboard. Direct editing is done in Claude Code with the Palmate CLI (the separate
 `palmate-agent` plugin); this plugin's connector is for Claude on the web, desktop and mobile.
 
 ## Requirements
