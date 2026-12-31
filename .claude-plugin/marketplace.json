@@ -9,10 +9,10 @@
       "name": "palmate",
       "displayName": "Palmate",
       "source": "./plugins/palmate",
-      "description": "Use Palmate from Claude: read your chatbot projects, conversations and statistics, manage your WhatsApp templates, and ask Palmate for changes as change requests.",
-      "version": "0.2.8",
+      "description": "Use Palmate from Claude: read aggregate chatbot analytics and live queue metrics, explore CDP audiences with multi-query cohorts, read brand memory, share workspace briefs and media, prepare draft-only campaigns, manage WhatsApp templates, and open change requests.",
+      "version": "0.3.0",
       "category": "productivity",
-      "tags": ["palmate", "chatbot", "customer support"]
+      "tags": ["palmate", "chatbot", "customer support", "cdp", "whatsapp"]
     }
   ]
 }

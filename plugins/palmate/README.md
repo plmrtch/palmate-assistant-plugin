@@ -1,8 +1,11 @@
 # Palmate for Claude
 
-Use Palmate from Claude on the web, desktop and mobile. The plugin connects Claude to your Palmate account so it can
-read your chatbot projects (bot conversations, statistics, change requests), manage your WhatsApp templates, and
-help you ask Palmate for changes as change requests, which Palmate's team reviews.
+Use Palmate from Claude on the web, desktop and mobile. The plugin connects Claude to your Palmate account within
+strict **Tier 1 (Analytics)** and **Tier 2 (Isolated Draft)** boundaries so it can read aggregate chatbot statistics,
+topic trends, and live queue metrics; read your brand memory brief and propose user-confirmed brand decisions;
+explore CDP audiences and campaign attribution; share markdown briefs and media in your project workspace (512 MB
+per-user quota); prepare isolated audience and campaign drafts with Palmate review links; manage WhatsApp templates;
+and open or follow change requests.
 
 ## Install
 
@@ -16,29 +19,38 @@ help you ask Palmate for changes as change requests, which Palmate's team review
 
 - The Palmate connector (`https://api.palmate.ai/api/palmate-mcp/mcp/`).
 - One skill and two commands (`/change-request`, `/request-status`). The skill carries the guides Claude follows to
-  work with Palmate: the overview, opening a change request and following one up.
+  work with Palmate: `overview`, `cdp-workbench`, `brand-memory-and-workspace`, `change-request`, and `follow-up`.
 
 ## What you can ask
 
-- "How many conversations did the bot have last week, and how many went to a live agent?"
-- "Show me a few conversations where customers asked about returns."
-- "Create a WhatsApp template for our winter sale and tell me when Meta approves it."
+- "How many conversations did the bot have last week, how many went to a live agent, and what were the top topics?"
+- "Check our brand brief and CDP schema, then explore a target audience for our new launch while excluding recent
+  buyers of that category and open complaints."
+- "How did our recent campaigns perform in 24-hour attributed orders and revenue?"
+- "Save this campaign brief as a markdown file in our shared workspace and prepare an isolated campaign draft for
+  review in Palmate."
+- "Create a WhatsApp template for our winter launch and tell me when Meta approves it."
 - "Ask Palmate to make the bot answer shipping questions in a shorter way."
 - "What is the status of the change request I opened yesterday?"
 
-Claude asks for your explicit yes before anything that cannot be taken back: editing or deleting a template, or
-retraining the bot.
+Claude asks for your explicit yes before irreversible or shared actions: editing or deleting a WhatsApp template,
+deleting a workspace file, or proposing a shared brand decision.
 
 ## What it cannot do
 
-It cannot edit a project directly or cancel running work; changes go through change requests. WhatsApp campaigns,
-team management and reviews are done in the Palmate dashboard. Direct editing is done in Claude Code with the Palmate CLI (the separate
-`palmate-agent` plugin); this plugin's connector is for Claude on the web, desktop and mobile.
+- **No raw customer transcripts**: It never reads individual end-customer chat transcripts.
+- **No Auto-Send**: It never sends or schedules campaigns, and never overwrites a live automation's active audience
+  in-place; every audience and campaign is saved as an isolated draft for human approval and sending in the Palmate
+  dashboard.
+- **No live bot retraining or direct edits**: Bot retraining, campaign sending/scheduling, team management, reviews,
+  and cancelling running work are done in the Palmate dashboard. Direct editing is done in Claude Code with the
+  Palmate CLI (the separate `palmate-agent` plugin); this plugin's connector is for Claude on the web, desktop and
+  mobile.
 
 ## Requirements
 
-A Palmate account that is an admin of the project. Projects are open to Claude and ChatGPT by default; Palmate
-support can close one.
+A Palmate account with an eligible project role. Projects are open to Claude and ChatGPT by default; Palmate support
+can close one.
 
 ## Privacy and terms
 
