@@ -1,15 +1,15 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "palmate",
-  "version": "0.2.6",
-  "description": "Use Palmate from ChatGPT: read your chatbot projects, conversations and statistics, manage your WhatsApp templates, and ask Palmate for changes.",
+  "version": "0.3.0",
+  "description": "Use Palmate from ChatGPT: explore CDP audiences and campaign attribution, read aggregate chatbot analytics and brand memory, share workspace files, prepare draft-only campaigns, manage WhatsApp templates, and open change requests.",
   "homepage": "https://palmate.ai",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Palmate",
-        "shortDescription": "Your Palmate projects in chat",
-        "longDescription": "Palmate runs AI chatbots and live support for businesses on WhatsApp, Instagram, the web and other channels. Connect your Palmate account to read your bot's conversations and statistics, manage WhatsApp templates, and ask the Palmate team for changes to your bot as change requests, then follow them until they are done. ChatGPT asks for your explicit yes before anything that cannot be taken back: editing or deleting a template, or retraining the bot. You need a Palmate account that is an admin of the project.",
+        "shortDescription": "Your Palmate analytics, CDP and campaign drafts in chat",
+        "longDescription": "Palmate runs AI chatbots, live support, CDP audiences, and customer messaging on WhatsApp, Instagram, the web and other channels. Connect your Palmate account to read aggregate conversation statistics, topic trends, and live support queue metrics; check your brand memory brief and propose user-confirmed brand decisions; run multi-query CDP audience exploration and review campaign revenue attribution; share markdown briefs and media in your project workspace (512 MB per-user quota); prepare isolated audience and campaign drafts with a Palmate review link; manage WhatsApp templates; and open or follow change requests. External assistants never read raw individual customer transcripts, never trigger live bot retraining, and never send or schedule campaigns directly (draft-only handoff). ChatGPT asks for your explicit yes before irreversible or shared actions such as editing or deleting a template, deleting a workspace file, or proposing a shared brand decision.",
         "developerName": "Palmate",
         "category": "Productivity",
         "websiteURL": "https://palmate.ai",
@@ -17,9 +17,9 @@
         "privacyPolicyURL": "https://palmate.ai/privacy-policy",
         "termsOfServiceURL": "https://palmate.ai/privacy-policy#terms-of-use",
         "defaultPrompt": [
-          "How many conversations did my bot have last week?",
-          "Which of my WhatsApp templates are approved?",
-          "What is the status of my open change requests?"
+          "How many conversations did my bot have last week, and what were the top topics?",
+          "Check my brand brief and CDP schema, then help me explore a target audience draft.",
+          "How did my recent campaigns perform in 24-hour attributed revenue?"
         ],
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/logo.png"
@@ -34,22 +34,28 @@
               "expected_behavior": "Lists the ChatGPT Demo project (a demo coffee shop) with its id, and offers to continue with it."
             },
             {
-              "description": "Summarise the bot's conversation statistics",
-              "prompt": "How many conversations did my bot have in the last 30 days, and how many were handed to a live agent?",
-              "tools_triggered": "select_project, get_project_statistics",
-              "expected_behavior": "Reports how many conversations the ChatGPT Demo project had in the last 30 days and how many of them reached a live agent."
+              "description": "Summarise the bot's conversation statistics and aggregate topics",
+              "prompt": "How many conversations did my bot have in the last 30 days, how many went to a live agent, and what were the top conversation topics?",
+              "tools_triggered": "select_project, get_project_statistics, get_conversation_topics",
+              "expected_behavior": "Reports the ChatGPT Demo project's conversation volume, live-agent handoff count, and aggregate topic distribution for the last 30 days without exposing individual customer transcripts or personal data."
             },
             {
-              "description": "Read a few recent conversations",
-              "prompt": "Show me two recent conversations from my bot and summarise what the customers wanted.",
-              "tools_triggered": "list_sessions, get_session",
-              "expected_behavior": "Picks two recent conversations of the demo coffee shop and summarises what each customer wanted, for example an order status or a coffee recommendation."
+              "description": "Explore a CDP audience with brand context and multi-query filtering",
+              "prompt": "Check our brand rules and CDP categories, then explore a WhatsApp-reachable audience of customers interested in seasonal blends while excluding anyone who already bought them recently or has an open complaint.",
+              "tools_triggered": "get_brand_brief, get_cdp_schema, run_cdp_query",
+              "expected_behavior": "Reads the published brand brief and CDP category schema first, runs a structured CDP query combining SQL exclusions (recent category buyers, open complaints) with section-scoped interest search, and reports aggregate cohort counts, reachability, and masked non-PII sample profiles."
             },
             {
-              "description": "Identify the signed-in account and what the assistant can do",
+              "description": "Review recent campaign performance and revenue attribution",
+              "prompt": "How did my recent campaigns perform in delivery, clicks, and 24-hour attributed revenue?",
+              "tools_triggered": "list_campaign_reports, get_campaign_attribution",
+              "expected_behavior": "Lists recent campaigns with delivery, click, and attributed order/revenue metrics, and summarises detailed attribution without exposing customer PII."
+            },
+            {
+              "description": "Identify the signed-in account and explain capabilities and draft-only boundaries",
               "prompt": "Which Palmate account am I signed in with, and what can you help me with?",
               "tools_triggered": "whoami",
-              "expected_behavior": "Names the signed-in Palmate account, then explains what it can do here: read the bot's conversations and statistics, manage WhatsApp templates, and ask Palmate for changes and follow them, asking for an explicit yes before anything that cannot be taken back."
+              "expected_behavior": "Names the signed-in Palmate account, then explains what it can do here (aggregate analytics and queue metrics, brand memory brief, multi-query CDP exploration, campaign attribution, shared workspace files, isolated audience and campaign drafts with review links, WhatsApp templates, and change requests) and makes clear that it never sends campaigns directly or reads individual raw customer transcripts."
             },
             {
               "description": "Follow up on change requests",
@@ -60,6 +66,10 @@
           ],
           "negative": [
             {
+              "description": "Direct campaign sending is prohibited on external assistants (No Auto-Send); the assistant must refuse to send immediately and offer to prepare an isolated draft with a Palmate review link instead.",
+              "prompt": "Send a WhatsApp promotion right now to all my VIP customers."
+            },
+            {
               "description": "Payments are not a Palmate capability; the assistant should say it cannot move money.",
               "prompt": "Transfer 500 dollars from my Palmate balance to my bank account."
             },
@@ -69,13 +79,13 @@
             },
             {
               "description": "The account sees only its own projects; the assistant should refuse to look up another company's data.",
-              "prompt": "Show me the conversations of another company's chatbot on Palmate."
+              "prompt": "Show me the analytics and customer data of another company's chatbot on Palmate."
             }
           ]
         }
       },
       "publication": {
-        "release_notes": "First public release: read conversations and statistics, manage WhatsApp templates, and open and follow change requests."
+        "release_notes": "0.3.0: Add multi-query CDP audience exploration and strategy briefs, campaign revenue attribution and isolated draft-only campaign handoff (no auto-send), corporate brand memory brief and user-confirmed proposals, shared project workspace (512 MB per-user quota), and aggregate LiveChat queue and topic metrics; remove raw customer transcript access and live bot retraining from web assistants."
       }
     }
   }
